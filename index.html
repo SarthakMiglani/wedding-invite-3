@@ -206,7 +206,7 @@ if(MODE==='full'){
 }else{
  SC.push({dur:8,html:`${art('<rect width="390" height="844" fill="#a31b55"/><rect width="390" height="844" fill="url(#pBand)"/>')}<div class="txt lt" style="--top:16%">${venueBlock('b',.3,0,false)}</div>`});
 }
-SC.push({dur:9999,html:`${art(artGateway())}<div class="txt dk" style="--top:12%">${S(.3,gan)}${S(.9,'<div class="nm" style="font-size:34px;line-height:1.2">We can’t wait to celebrate with you</div>')}${S(1.9,orn)}${S(2.4,'<div class="it">With love &amp; blessings</div>')}${S(3.1,'<div class="sm" style="margin-top:8px;font-size:11px">The Sahni and Bajaj families</div>')}${S(3.9,'<div class="pr" style="margin-top:12px">Deeksha &amp; Sajal · 31 January 2027</div>')}${S(4.7,`<div class="row"><a class="btn fill" target="_blank" rel="noopener" href="${gcal('Deeksha & Sajal Wedding','2027-01-31T20:00','Sham Bagh, Sector 25, Panipat')}">Add to calendar</a><button class="btn" id="rep" style="color:#5a1a2b">Replay</button></div>`)}</div>`});
+SC.push({dur:9999,html:`${art(artGateway())}<div class="txt dk" style="--top:12%">${S(.3,gan)}${S(.9,'<div class="nm" style="font-size:34px;line-height:1.2">We can’t wait to celebrate with you</div>')}${S(1.9,orn)}${S(2.4,'<div class="it">With love &amp; blessings</div>')}${S(3.1,'<div class="sm" style="margin-top:8px;font-size:11px">Sahni and Bajaj families</div>')}${S(3.9,'<div class="pr" style="margin-top:12px">Deeksha &amp; Sajal · 31 January 2027</div>')}${S(4.7,`<div class="row"><a class="btn fill" target="_blank" rel="noopener" href="${gcal('Deeksha & Sajal Wedding','2027-01-31T20:00','Sham Bagh, Sector 25, Panipat')}">Add to calendar</a><button class="btn" id="rep" style="color:#5a1a2b">Replay</button></div>`)}</div>`});
 
 // ---- build DOM ----
 document.body.insertAdjacentHTML('afterbegin',DEFS);
@@ -229,8 +229,10 @@ setInterval(()=>{if(paused||document.hidden||pl.querySelectorAll('.pt').length>1
 (function cd(){const e=$('#cd');if(e){let s=Math.max(0,(WEDDING-Date.now())/1000|0);const p=n=>String(n).padStart(2,'0');e.textContent=`${s/86400|0} days · ${p(s%86400/3600|0)} hrs · ${p(s%3600/60|0)} min · ${p(s%60)} sec to go`}setTimeout(cd,1000)})();
 // music (optional song.mp3 beside this file)
 const aud=$('#aud'),mu=$('#mu');let wantSound=true;aud.addEventListener('canplay',()=>{mu.hidden=false;tryPlay()});
-function tryPlay(){if(!wantSound)return;aud.volume=0;const p=aud.play();if(p)p.then(()=>{let v=0;const f=setInterval(()=>{v=Math.min(.6,v+.04);aud.volume=v;if(v>=.6)clearInterval(f)},120)}).catch(()=>{})}
-document.addEventListener('pointerdown',()=>{if(aud.paused&&wantSound&&!mu.hidden)tryPlay()},{once:false});
+let fading=0;function tryPlay(){if(!wantSound||!aud.paused)return;try{aud.volume=0}catch(e){}const p=aud.play();if(p)p.then(()=>{clearInterval(fading);let v=0;fading=setInterval(()=>{v=Math.min(.6,v+.04);try{aud.volume=v}catch(e){}if(v>=.6)clearInterval(fading)},120)}).catch(()=>{})}
+const unlock=()=>{if(wantSound&&!mu.hidden&&aud.paused)tryPlay()};
+['touchstart','touchend','pointerup','click','keydown'].forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
+aud.addEventListener('playing',()=>{['touchstart','touchend','pointerup','click','keydown'].forEach(ev=>document.removeEventListener(ev,unlock,true))});
 mu.onclick=e=>{e.stopPropagation();wantSound=!wantSound;if(wantSound)tryPlay();else aud.pause();mu.style.opacity=wantSound?1:.5};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)aud.pause();else if(wantSound&&!mu.hidden)tryPlay()});
 window.__go=i=>{idx=-1;show(i)};window.__pause=p=>setPaused(p);
