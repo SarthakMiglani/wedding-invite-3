@@ -7,18 +7,19 @@
 html,body{margin:0;height:100%;background:#072f35;overflow:hidden;font:600 14px/1.5 'Cormorant Garamond',serif;color:var(--wine)}
 #stage{position:fixed;top:0;bottom:0;left:50%;width:min(100vw,460px);transform:translateX(-50%);overflow:hidden;background:#000;user-select:none;-webkit-user-select:none}
 .zone{position:absolute;top:0;bottom:0;z-index:1}.zl{left:0;width:26%}.zr{right:0;width:26%}.zc{left:26%;right:26%}
-.scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1s,visibility 0s 1s;z-index:2;pointer-events:none;overflow:hidden}
-.scene.on{opacity:1;visibility:visible;transition:opacity 1s}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:none;z-index:2;pointer-events:none;overflow:hidden}
+.scene.on{opacity:1;visibility:visible;transition:opacity 1s;z-index:3}
+.scene.old{opacity:1;visibility:visible;z-index:2}
 .scene a,.scene button{pointer-events:auto}
 .fit{position:absolute;left:50%;top:0;width:390px;height:844px;margin:0 0 0 -195px;transform:translateY(var(--ty,0px)) scale(var(--sc,1));transform-origin:50% 0}
 .art{position:absolute;left:0;top:0;width:390px;height:844px}
-.on .art{animation:kb 14s ease-out both}
+.on .art,.old .art{animation:kb 14s ease-out both}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
 .txt{position:absolute;left:7%;right:7%;text-align:center;top:var(--top,10%)}
-.s{opacity:0;visibility:hidden}.on .s{animation:rise 1.1s var(--d,0s) both}
+.s{opacity:0;visibility:hidden}.on .s,.old .s{animation:rise 1.1s var(--d,0s) both}
 @keyframes rise{from{opacity:0;filter:blur(8px);transform:translateY(14px);visibility:hidden}1%{visibility:visible}to{opacity:1;filter:none;transform:none;visibility:visible}}
 @keyframes inout{0%{opacity:0;filter:blur(8px);transform:translateY(14px);visibility:hidden}1%{visibility:visible}12%,86%{opacity:1;filter:none;transform:none;visibility:visible}100%{opacity:0;filter:blur(6px);transform:translateY(-8px);visibility:visible}}
-.on .io{animation:inout var(--len,5s) var(--d,0s) both}
+.on .io,.old .io{animation:inout var(--len,5s) var(--d,0s) both}
 .stack{position:absolute;left:0;right:0;top:0}
 .pj{font-family:'Noto Serif Gurmukhi','Cormorant Garamond',serif;font-weight:600}
 .nm{font:400 44px/1.15 'Pinyon Script','Snell Roundhand',cursive}
@@ -57,14 +58,14 @@ html,body{margin:0;height:100%;background:#072f35;overflow:hidden;font:600 14px/
 .glowp{animation:glowp 2.2s ease-in-out infinite alternate}@keyframes glowp{from{opacity:.55}to{opacity:1}}
 .ringL{animation:rl 3s 1s ease-out both}.ringR{animation:rr 3s 1s ease-out both}
 @keyframes rl{from{transform:translateX(-90px)}to{transform:none}}@keyframes rr{from{transform:translateX(90px)}to{transform:none}}
-.route{stroke-dasharray:1;stroke-dashoffset:1}.on .route{animation:draw 3s .6s ease-in-out forwards}@keyframes draw{to{stroke-dashoffset:0}}
-.pinm{opacity:0}.on .pinm{animation:drop 1s 3.4s both}@keyframes drop{0%{opacity:0;transform:translateY(-30px)}60%{opacity:1;transform:translateY(4px)}100%{opacity:1;transform:none}}
+.route{stroke-dasharray:1;stroke-dashoffset:1}.on .route,.old .route{animation:draw 3s .6s ease-in-out forwards}@keyframes draw{to{stroke-dashoffset:0}}
+.pinm{opacity:0}.on .pinm,.old .pinm{animation:drop 1s 3.4s both}@keyframes drop{0%{opacity:0;transform:translateY(-30px)}60%{opacity:1;transform:translateY(4px)}100%{opacity:1;transform:none}}
 .mapcard{background:#fbf5e6;border-radius:18px;overflow:hidden;box-shadow:0 14px 30px #0006;border:2px solid #c9a24a}
 .mapcard svg{display:block;width:100%}.mapcard .lb{padding:10px 14px 14px;color:var(--wine)}
 .mapcard h3{margin:0;font:400 28px 'Pinyon Script',cursive}.mapcard p{margin:2px 0 0;font-size:14px}
 .cd{font:700 13px 'Cormorant SC',serif;letter-spacing:.1em}
 
-.walkin{animation:walkin 6s cubic-bezier(.2,.7,.2,1) both}.scene:not(.on) .walkin{animation:none;opacity:0}
+.walkin{animation:walkin 6s cubic-bezier(.2,.7,.2,1) both}.scene:not(.on):not(.old) .walkin{animation:none;opacity:0}
 @keyframes walkin{from{transform:translateX(220px);opacity:0}20%{opacity:1}to{transform:none;opacity:1}}
 .bob{animation:bob 1.1s ease-in-out infinite alternate;transform-box:fill-box}
 @keyframes bob{from{transform:translateY(0) rotate(-.4deg)}to{transform:translateY(-4px) rotate(.4deg)}}
@@ -339,7 +340,7 @@ SC.forEach((s,i)=>stage.insertAdjacentHTML('beforeend',`<section class="scene" i
 $('#bars').innerHTML=SC.map(()=>'<i><b></b></i>').join('');
 const scenes=[...document.querySelectorAll('.scene')],bars=[...document.querySelectorAll('#bars b')];
 let idx=-1,t=0,paused=false,last=0;
-function show(i){i=Math.max(0,Math.min(SC.length-1,i));if(i===idx)return;scenes.forEach((s,k)=>{if(k!==i)s.classList.remove('on')});const el=scenes[i];el.classList.remove('on');void el.offsetWidth;el.classList.add('on');idx=i;t=0;bars.forEach((b,k)=>b.style.width=k<i?'100%':'0')}
+function show(i){i=Math.max(0,Math.min(SC.length-1,i));if(i===idx)return;const prev=idx>=0?scenes[idx]:null,el=scenes[i];scenes.forEach(s=>{if(s!==prev&&s!==el)s.classList.remove('on','old')});clearTimeout(el._t);el.classList.remove('on','old');void el.offsetWidth;el.classList.add('on');if(prev&&prev!==el){prev.classList.remove('on');prev.classList.add('old');clearTimeout(prev._t);prev._t=setTimeout(()=>prev.classList.remove('old'),1100)}idx=i;t=0;bars.forEach((b,k)=>b.style.width=k<i?'100%':'0')}
 function frame(ts){const dt=Math.min(.1,(ts-last)/1000||0);last=ts;if(!paused&&idx>=0){t+=dt;const d=SC[idx].dur;bars[idx].style.width=(d>999?100:Math.min(100,t/d*100))+'%';if(t>=d&&idx<SC.length-1)show(idx+1)}requestAnimationFrame(frame)}
 function setPaused(p){paused=p;document.body.classList.toggle('paused',p);$('#pp').innerHTML=p?'<svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"/></svg>':'<svg viewBox="0 0 24 24" fill="#fff"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>'}
 $('#pp').onclick=()=>setPaused(!paused);
