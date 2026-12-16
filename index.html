@@ -71,6 +71,9 @@ html,body{margin:0;height:100%;background:#072f35;overflow:hidden;font:600 14px/
 @keyframes bob{from{transform:translateY(0) rotate(-.4deg)}to{transform:translateY(-4px) rotate(.4deg)}}
 .sl{color:#3f5b5b;text-shadow:0 1px 6px #eaf4fbcc}.tc{color:#c4672f}
 .sl .gl{color:#b05a2a}.sl .btn.fill{background:#c4672f;color:#fff;border-color:#c4672f}
+
+.rm{color:#7a1d2c;text-shadow:0 1px 4px #fff2e0cc}.rm .sm,.rm .gl{color:#2d6e6a}.rm .gp{color:#7a1d2c}.rm .btn.fill{background:#7a1d2c;color:#fff4e0;border-color:#7a1d2c}.rm .btn{color:#7a1d2c}.rm .cd{color:#2d6e6a}.rm .it{color:#4a3a3a}
+.pg{left:12%;right:12%}
 </style></head><body>
 <div id="stage"><div class="zone zl"></div><div class="zone zc"></div><div class="zone zr"></div>
 <div id="bars"></div>
@@ -296,6 +299,129 @@ function artSky(o={}){_s=33;const {monog=false,mr=46,my=218,fg='ele',tint=null,l
  else if(fg==='mari'){s+=peacock(8,640,90)+`<g>${swag(70,320,690,34)}${swag(70,320,720,26)}</g>`+brassBowl(150,780,56,'#ffc107')+brassBowl(240,784,56,'#ff9800')}
  return s}
 function swag(x0,x1,y,drop){let s='';const n=Math.floor((x1-x0)/10);for(let i=0;i<=n;i++){const t=i/n,x=x0+(x1-x0)*t,yy=y+drop*4*t*(1-t);s+=`<use href="#mari" x="${f1(x-7)}" y="${f1(yy-7)}" width="14" height="14"/>`}return `<g class="sway">${s}</g>`}
+
+/* ===== Royal Heritage: flat-illustration set (original artwork) ===== */
+const R3=`
+<linearGradient id="gSand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d0aa"/><stop offset="1" stop-color="#dfa97c"/></linearGradient>
+<linearGradient id="gSandD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98558"/><stop offset="1" stop-color="#a5603a"/></linearGradient>
+<linearGradient id="gSkyR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86c3ea"/><stop offset=".65" stop-color="#cfe8f6"/><stop offset="1" stop-color="#f6ecd9"/></linearGradient>
+<linearGradient id="gBlush" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe5d2"/><stop offset="1" stop-color="#f3c3a3"/></linearGradient>
+<linearGradient id="gCream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcf3e4"/><stop offset="1" stop-color="#f4e0c6"/></linearGradient>
+<pattern id="pCarve" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M11 2L19 11 11 20 3 11Z" fill="none" stroke="#b9774c" stroke-width="1.2" opacity=".5"/><circle cx="11" cy="11" r="2" fill="#b9774c" opacity=".4"/></pattern>
+<pattern id="pJali" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M7 1L13 7 7 13 1 7Z" fill="none" stroke="#a8643b" stroke-width="1.6" opacity=".7"/><circle cx="7" cy="7" r="1.6" fill="#a8643b" opacity=".6"/></pattern>
+<symbol id="rose" viewBox="-10 -10 20 20"><circle r="9" fill="#d6304f"/><path d="M0-6C6-6 7 2 1 4-5 5-6-3-1-3 3-3 3 1 0 1" fill="none" stroke="#f58aa0" stroke-width="1.6"/></symbol>
+<symbol id="parasol" viewBox="0 0 80 112"><line x1="40" y1="0" x2="40" y2="14" stroke="#8a6a1c" stroke-width="1.6"/><circle cx="40" cy="14" r="3" fill="#d9a93e"/>${(()=>{const cs=['#d9392f','#f2b632','#1f8f7a','#d9392f','#f2b632','#1f8f7a'];let o='';const xs=[4,17,30,40,50,63,76];for(let i=0;i<6;i++){const a=xs[i],b=xs[i+1];o+=`<path d="M40 14C${a+(40-a)*.2} 26 ${a} 40 ${a} 52A6.5 6.5 0 0 0 ${b} 52C${b} 40 ${b+(40-b)*.2} 26 40 14Z" fill="${cs[i]}"/>`}o+=`<path d="M4 52A6.5 6.5 0 0 0 17 52A6.5 6.5 0 0 0 30 52A5 5 0 0 0 40 52A5 5 0 0 0 50 52A6.5 6.5 0 0 0 63 52A6.5 6.5 0 0 0 76 52" fill="none" stroke="#f1c85a" stroke-width="1.6"/>`;for(const x of[10,23,35,45,56,70])o+=`<path d="M${x} 56V74" stroke="#d9a93e" stroke-width="1.2"/><circle cx="${x}" cy="77" r="2.6" fill="#d9392f"/>`;return o})()}</symbol>
+<symbol id="cushion" viewBox="0 0 60 30"><rect x="2" y="4" width="56" height="24" rx="11" fill="currentColor"/><path d="M8 16h44" stroke="#f1c85a" stroke-width="1.6" stroke-dasharray="3 3"/><circle cx="4" cy="16" r="3" fill="#f1c85a"/><circle cx="56" cy="16" r="3" fill="#f1c85a"/></symbol>
+<symbol id="pot" viewBox="0 0 50 60"><path d="M10 30h30c0 14-6 26-15 26S10 44 10 30Z" fill="#c2552a"/><path d="M8 28h34v6H8Z" fill="#e8873a"/><path d="M25 28C14 14 12 8 14 2 22 6 26 16 25 28ZM25 28C36 14 38 8 36 2 28 6 24 16 25 28ZM25 28C25 18 25 8 25 0" fill="#3e8a3e"/><circle cx="14" cy="6" r="5" fill="#f5a623"/><circle cx="36" cy="6" r="5" fill="#f5a623"/><circle cx="25" cy="3" r="5" fill="#ffcc3a"/></symbol>`;
+DEFS=DEFS.replace('</defs></svg>',R3+'</defs></svg>');
+
+function cuspPath(x0,x1,yS,yTop,n=7){const w=(x1-x0)/2,cx=(x0+x1)/2,L=[];for(let i=0;i<=n;i++){const a=(i/n)*Math.PI/2;L.push([cx-w*Math.cos(a),yS-(yS-yTop)*Math.pow(Math.sin(a),1.15)])}const P=[...L,...L.slice(0,-1).reverse().map(([x,y])=>[2*cx-x,y])];let d=`M${f1(P[0][0])} ${f1(P[0][1])}`;for(let i=1;i<P.length;i++){const [x,y]=P[i],[px,py]=P[i-1],r=Math.hypot(x-px,y-py)*.62;d+=`A${f1(r)} ${f1(r)} 0 0 1 ${f1(x)} ${f1(y)}`}return d}
+function ptArch(x0,x1,yB,yS,yT){const cx=(x0+x1)/2;return `M${x0} ${yB}V${yS}Q${x0} ${yS-(yS-yT)*.62} ${cx} ${yT}Q${x1} ${yS-(yS-yT)*.62} ${x1} ${yS}V${yB}Z`}
+
+/* ---- people ---- */
+const SK={a:'#c98f6b',b:'#d9a07c',c:'#b87b57'};
+function woman(x,y,s,o={}){const {skirt='#d62f3a',trim='#f1c85a',choli='#f08a2a',dup='#c2185b',skin=SK.a,h=70,dance=false,flip=false,armUp=false}=o;
+ const W=dance?62:48,top=-h;let g='';
+ g+=`<path d="M12 ${top-26}C36 ${top-18} 40 ${top+30} 32 ${top+54}L20 ${top+52}C26 ${top+28} 22 ${top-8} 8 ${top-24}Z" fill="${dup}" opacity=".92"/>`;
+ g+=`<path d="M-14 ${top+2}C${-W*.85} ${top+12} ${-W-6} ${-h*.2} ${-W} 0Q0 ${dance?12:8} ${W} 0C${W+6} ${-h*.2} ${W*.85} ${top+12} 14 ${top+2}Z" fill="${skirt}"/>`;
+ g+=`<g fill="none" stroke="${trim}" stroke-width="2.6"><path d="M${-W+2} -7Q0 ${dance?5:1} ${W-2} -7"/><path d="M${-W*.86} ${-h*.38}Q0 ${-h*.38+6} ${W*.86} ${-h*.38}"/></g>`;
+ g+=`<g fill="${trim}" opacity=".9">${[...Array(7)].map((_,i)=>`<circle cx="${f1(-W*.7+i*W*.233)}" cy="${f1(-h*.19+(i%2)*2)}" r="2"/>`).join('')}</g>`;
+ g+=`<path d="M${-W*.4} ${top+4}Q${-W*.2} ${-h*.5} ${-W*.5} -4M${W*.4} ${top+4}Q${W*.2} ${-h*.5} ${W*.5} -4" fill="none" stroke="#00000022" stroke-width="2"/>`;
+ g+=`<path d="M-13 ${top+4}H13L11 ${top-30}H-11Z" fill="${choli}"/><path d="M-6 ${top-30}Q0 ${top-22} 6 ${top-30}" fill="none" stroke="${trim}" stroke-width="2"/><path d="M-11 ${top-4}H11" stroke="${trim}" stroke-width="2"/>`;
+ const arm=(sx,ex,ey)=>`<path d="M${sx} ${top-26}L${ex} ${ey}" stroke="${skin}" stroke-width="6.5" stroke-linecap="round"/><path d="M${sx+(ex-sx)*.8} ${top-26+(ey-top+26)*.8}l${(ex-sx)*.14} ${(ey-top+26)*.14}" stroke="#d62f3a" stroke-width="7" stroke-linecap="round" opacity=".0"/><ellipse cx="${f1(sx+(ex-sx)*.86)}" cy="${f1(top-26+(ey-top+26)*.86)}" rx="4.4" ry="2.4" fill="#d9392f" transform="rotate(${f1(Math.atan2(ey-top+26,ex-sx)*180/Math.PI+90)} ${f1(sx+(ex-sx)*.86)} ${f1(top-26+(ey-top+26)*.86)})"/>`;
+ g+=arm(-12,dance?-W*.85:-26,dance?top+16:top+24)+arm(12,armUp||dance?30:26,armUp||dance?top-62:top+24);
+ g+=`<circle cx="0" cy="${top-38}" r="11.5" fill="${skin}"/>`;
+ g+=`<path d="M-16 ${top-24}C-19 ${top-52} -9 ${top-62} 0 ${top-62}C9 ${top-62} 19 ${top-52} 16 ${top-24}C10 ${top-40} -10 ${top-40} -16 ${top-24}Z" fill="${dup}"/><path d="M-11 ${top-45}C-8 ${top-51} 8 ${top-51} 11 ${top-45}C6 ${top-47.5} -6 ${top-47.5} -11 ${top-45}Z" fill="#1d1418"/>`;
+ g+=`<circle cx="0" cy="${top-49}" r="1.6" fill="#f1c85a"/><circle cx="0" cy="${top-45}" r="1.6" fill="#c0392b"/><g fill="#1d1418"><circle cx="-4" cy="${top-38}" r="1"/><circle cx="4" cy="${top-38}" r="1"/></g><path d="M-2 ${top-32}Q0 ${top-30} 2 ${top-32}" stroke="#a0523a" fill="none" stroke-width="1"/><circle cx="-12" cy="${top-34}" r="2" fill="#f1c85a"/><circle cx="12" cy="${top-34}" r="2" fill="#f1c85a"/>`;
+ g+=`<path d="M-9 ${top-28}Q0 ${top-14} 9 ${top-28}" fill="none" stroke="#f1c85a" stroke-width="1.8"/>`;
+ return `<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})">${g}</g>`}
+function man(x,y,s,o={}){const {turban='#f08a2a',coat='#f6ead0',stole='#1f8f7a',trim='#e0a93a',skin=SK.b,flip=false,h=70}=o;let g='';const top=-h;
+ g+=`<path d="M-14 ${top+8}L-12 -4H-2L-1 ${top+10}ZM14 ${top+8}L12 -4H2L1 ${top+10}Z" fill="#e6d6b4"/><path d="M-14 -2q6-4 12 0v5h-12ZM2 -2q6-4 12 0v5H2Z" fill="${trim}"/>`;
+ g+=`<path d="M-17 ${top-32}L17 ${top-32}L21 ${top+30}L-21 ${top+30}Z" fill="${coat}"/><path d="M0 ${top-32}V${top+30}" stroke="${trim}" stroke-width="2"/><g fill="${trim}">${[0,1,2,3].map(i=>`<circle cx="0" cy="${top-22+i*12}" r="1.8"/>`).join('')}</g><path d="M-17 ${top-32}Q0 ${top-22} 17 ${top-32}" fill="none" stroke="${trim}" stroke-width="2.4"/>`;
+ g+=`<path d="M-17 ${top-30}L17 ${top+30}L9 ${top+32}L-17 ${top-18}Z" fill="${stole}" opacity=".95"/><path d="M-17 ${top-30}L17 ${top+30}" stroke="${trim}" stroke-width="1.6" stroke-dasharray="3 3"/>`;
+ g+=`<path d="M-17 ${top-30}L-26 ${top+14}" stroke="${coat}" stroke-width="8" stroke-linecap="round"/><path d="M17 ${top-30}L26 ${top+14}" stroke="${coat}" stroke-width="8" stroke-linecap="round"/><circle cx="-26" cy="${top+17}" r="4" fill="${skin}"/><circle cx="26" cy="${top+17}" r="4" fill="${skin}"/>`;
+ g+=`<circle cx="0" cy="${top-46}" r="11.5" fill="${skin}"/><path d="M-15 ${top-48}C-18 ${top-72} 18 ${top-72} 15 ${top-48}C8 ${top-56} -8 ${top-56} -15 ${top-48}Z" fill="${turban}"/><path d="M-14 ${top-54}Q0 ${top-62} 14 ${top-54}M-12 ${top-60}Q0 ${top-68} 12 ${top-60}" fill="none" stroke="#ffffff66" stroke-width="1.6"/><path d="M-15 ${top-50}Q0 ${top-56} 15 ${top-50}" fill="none" stroke="${trim}" stroke-width="2.4"/><circle cx="0" cy="${top-58}" r="2.6" fill="#d6304f"/><path d="M2 ${top-64}C10 ${top-82} 20 ${top-76} 14 ${top-66}" fill="#d6304f" stroke="none"/>`;
+ g+=`<g fill="#1d1418"><circle cx="-4" cy="${top-46}" r="1"/><circle cx="4" cy="${top-46}" r="1"/></g><path d="M-5 ${top-40}Q0 ${top-43} 5 ${top-40}" stroke="#1d1418" stroke-width="1.6" fill="none"/>`;
+ return `<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})">${g}</g>`}
+function couple(cx,y,s=1){let g='';
+ g+=`<rect x="${cx-86*s}" y="${y-2*s}" width="${172*s}" height="${22*s}" rx="${8*s}" fill="#b23a2a" stroke="#f1c85a" stroke-width="2"/><rect x="${cx-86*s}" y="${y-2*s}" width="${172*s}" height="${7*s}" fill="#f1c85a" opacity=".6"/>`;
+ g+=man(cx-30*s,y,s*.95,{h:34,turban:'#f08a2a',coat:'#fbf0d8',stole:'#c2185b'});
+ g+=woman(cx+32*s,y,s*.95,{h:34,skirt:'#d62f3a',choli:'#f29a1f',dup:'#e0405a'});
+ g+=`<use href="#cushion" x="${cx-96*s}" y="${y-20*s}" width="${46*s}" height="${24*s}" style="color:#1f8f7a"/><use href="#cushion" x="${cx+50*s}" y="${y-20*s}" width="${46*s}" height="${24*s}" style="color:#e0a02a"/>`;
+ return g}
+function floralCorner(x,y,flip=false,sc=1){_s=57+((x+y)|0);const g=bougClump(0,0,6,26,sc,1)+`<g>${[...Array(7)].map(()=>`<use href="#rose" x="${f1(rr(-30,30)-8)}" y="${f1(rr(-18,34)-8)}" width="${f1(rr(14,19))}" height="${f1(rr(14,19))}"/>`).join('')}</g>`;return `<g transform="translate(${x} ${y}) scale(${flip?-1:1} 1)"><g class="sway">${g}</g></g>`}
+
+/* ---- scene art ---- */
+function stoneFrame(){return `<rect width="390" height="844" fill="url(#gSand)"/><rect width="390" height="844" fill="url(#pCarve)"/>`}
+function fortSilhouette(x,y,s=1,c='#e8c9a6'){return `<g fill="${c}" transform="translate(${x} ${y}) scale(${s})"><rect x="0" y="30" width="120" height="40"/>${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${i*16}" y="24" width="8" height="8"/>`).join('')}<rect x="14" y="4" width="22" height="30"/><path d="M12 6Q25 -10 38 6Z"/><rect x="82" y="0" width="22" height="34"/><path d="M80 2Q93 -14 106 2Z"/><rect x="48" y="14" width="26" height="20"/><path d="M46 16Q61 0 76 16Z"/></g>`}
+function artRoyalCover(o={}){_s=71;let s=stoneFrame();
+ // opening
+ const open=cuspPath(52,338,300,92,9);
+ s+=`<path d="${open}V470H52Z" fill="#8a4a2a"/><path d="${open}V470H52Z" transform="translate(195 330) scale(1.045 1.03) translate(-195 -330)" fill="#8a4a2a"/>`;
+ s+=`<path d="${open}V470H52Z" fill="url(#gSkyR)" stroke="#c98558" stroke-width="5"/>`;
+ s+=`<g opacity=".9"><ellipse cx="110" cy="240" rx="54" ry="12" fill="#fff" opacity=".8"/><ellipse cx="290" cy="190" rx="46" ry="10" fill="#fff" opacity=".8"/></g>`;
+ s+=fortSilhouette(130,372,1,'#e7c8a8');
+ s+=`<path d="M52 440Q120 400 195 430T338 420V470H52Z" fill="#7aa86a"/>`;
+ // arcade
+ s+=`<rect x="26" y="452" width="338" height="214" fill="#e2ab7e"/><rect x="26" y="452" width="338" height="214" fill="url(#pCarve)"/>`;
+ const bays=[[46,138],[148,242],[252,344]];
+ bays.forEach(([a,b],i)=>{s+=`<path d="${ptArch(a-6,b+6,666,520,466)}" fill="#8a4a2a"/><path d="${ptArch(a,b,666,522,474)}" fill="${i===1?'#bfe0f3':'#a9d4ec'}"/>`});
+ s+=`<path d="M46 560Q90 530 138 560V666H46Z" fill="#6f9d5a" opacity=".9"/><path d="M252 560Q300 530 344 560V666H252Z" fill="#6f9d5a" opacity=".9"/><path d="M148 580Q195 556 242 580V666H148Z" fill="#8bb575" opacity=".8"/>`;
+ s+=woman(92,664,.98,{dance:true,skirt:'#d62f3a',choli:'#f29a1f',dup:'#2b5fc2',trim:'#f1c85a'});
+ s+=woman(298,664,.98,{dance:true,skirt:'#2b5fc2',choli:'#d6304f',dup:'#f2b632',trim:'#f1c85a',flip:true});
+ s+=couple(195,650,1.02);
+ // balustrade
+ s+=`<rect x="14" y="664" width="362" height="64" fill="#d99b6c"/><rect x="14" y="664" width="362" height="64" fill="url(#pJali)"/><rect x="10" y="654" width="370" height="14" rx="4" fill="#e9b88c" stroke="#b9774c"/><rect x="10" y="724" width="370" height="12" fill="#c98558"/>`;
+ [30,360].forEach(x=>s+=`<rect x="${x-9}" y="624" width="18" height="44" fill="#e9b88c" stroke="#b9774c"/><path d="M${x-12} 624Q${x} 596 ${x+12} 624Z" fill="#f4d3ae" stroke="#b9774c"/>`);
+ s+=`<rect x="0" y="736" width="390" height="108" fill="url(#gSandD)"/><rect x="0" y="736" width="390" height="108" fill="url(#pCarve)"/>`;
+ s+=peacock(0,668,104)+peacock(286,668,104,true)+`<use href="#pot" x="128" y="760" width="52" height="62"/><use href="#pot" x="212" y="760" width="52" height="62"/>`+diyaRow(812,5);
+ s+=floralCorner(30,70)+floralCorner(360,70,true)+floralCorner(34,470,false,.8)+floralCorner(356,470,true,.8);
+ s+=lanternsTop([[70,0,.4],[320,0,1.8]].map(([x,h,d])=>[x,40,d]));
+ return s}
+
+function artRoyalPage(kind='fam',o={}){_s=91;let s=stoneFrame();
+ const tint={fam:'url(#gBlush)',date:'url(#gBlush)',mehendi:'#e8f1dc',sangeet:'#fde4d4',haldi:'#fcf0c8',wed:'url(#gBlush)',venue:'url(#gBlush)'}[kind]||'url(#gBlush)';
+ const open=cuspPath(34,356,210,52,9);
+ s+=`<path d="${open}V804H34Z" fill="#8a4a2a" transform="translate(195 420) scale(1.03 1.012) translate(-195 -420)"/><path d="${open}V804H34Z" fill="url(#gCream)"/><path d="${open}V804H34Z" fill="${tint}" opacity=".95"/><path d="${open}V804H34Z" fill="none" stroke="#c98558" stroke-width="4"/>`;
+ // parasols + lanterns
+ s+=`<g><use class="swing" style="animation-delay:-.3s" href="#parasol" x="40" y="54" width="62" height="86"/><use class="swing" style="animation-delay:-1.9s" href="#parasol" x="288" y="54" width="62" height="86"/></g>`;
+ s+=lanternsTop([[128,0,.8],[262,0,2.2]].map(([x,h,d])=>[x,34,d]));
+ s+=floralCorner(44,150,false,.9)+floralCorner(346,150,true,.9);
+ // floor
+ s+=`<rect x="34" y="770" width="322" height="34" fill="#b23a2a"/><rect x="34" y="770" width="322" height="6" fill="#f1c85a"/><rect x="34" y="770" width="322" height="34" fill="url(#pJali)" opacity=".35"/>`;
+ const fg=o.fg||kind;
+ if(fg==='fam'){s+=couple(195,744,1.2)+`<use href="#pot" x="40" y="722" width="46" height="56"/><use href="#pot" x="304" y="722" width="46" height="56"/>`}
+ else if(fg==='date'||fg==='venue'){s+=peacock(38,660,100)+peacock(252,660,100,true)+`<use href="#pot" x="140" y="724" width="46" height="56"/><use href="#pot" x="206" y="724" width="46" height="56"/>`}
+ else if(fg==='mehendi'){s+=woman(240,766,1.22,{h:34,skirt:'#2f8f7a',choli:'#f29a1f',dup:'#e0405a',armUp:false})+woman(146,766,1.22,{h:34,skirt:'#d62f3a',choli:'#2b5fc2',dup:'#f2b632',flip:true})+`<use href="#pot" x="46" y="722" width="46" height="56"/><use href="#pot" x="298" y="722" width="46" height="56"/>`}
+ else if(fg==='sangeet'){s+=woman(104,768,1.2,{dance:true,skirt:'#d62f3a',choli:'#f29a1f',dup:'#2b5fc2'})+woman(286,768,1.2,{dance:true,skirt:'#2b5fc2',choli:'#d6304f',dup:'#f2b632',flip:true})+man(195,768,1.2,{turban:'#d6304f',coat:'#f6ead0',stole:'#1f8f7a'})+`<ellipse cx="195" cy="700" rx="30" ry="13" fill="#8a4a2a" stroke="#f1c85a" stroke-width="2"/><path d="M165 700q30-14 60 0" fill="#e8b88a"/>`}
+ else if(fg==='haldi'){s+=woman(195,766,1.2,{h:34,skirt:'#f29a1f',choli:'#d62f3a',dup:'#f2b632'})+woman(112,766,1.15,{h:34,skirt:'#d62f3a',choli:'#1f8f7a',dup:'#2b5fc2',armUp:true})+woman(280,766,1.15,{h:34,skirt:'#2b5fc2',choli:'#f29a1f',dup:'#d6304f',flip:true,armUp:true})+`<ellipse cx="195" cy="772" rx="26" ry="9" fill="#f5c518" stroke="#9a6f1c"/>`+`<g>${[...Array(10)].map((_,i)=>`<use href="#mari" x="${44+i*30}" y="${776+(i%2)*3}" width="20" height="20"/>`).join('')}</g>`}
+ else if(fg==='wed'){s+=`<g class="walkin"><g class="bob">${flatElephant(40,528,1.05)}</g></g>`}
+ return s}
+
+function flatElephant(x,y,s=1){const g=`
+<ellipse cx="150" cy="262" rx="120" ry="8" fill="#00000018"/>
+<path d="M214 118q40 6 44 56-8 44-4 70h-18q6-36 4-66-6-26-26-34Z" fill="#9aa4b3"/>
+<rect x="76" y="206" width="30" height="58" rx="9" fill="#8b95a6"/><rect x="190" y="206" width="30" height="58" rx="9" fill="#8b95a6"/>
+<rect x="104" y="212" width="30" height="52" rx="9" fill="#a3adbc"/><rect x="160" y="212" width="30" height="52" rx="9" fill="#a3adbc"/>
+${[76,190,104,160].map(x=>`<rect x="${x}" y="244" width="30" height="8" fill="#f1c85a"/><rect x="${x+3}" y="258" width="24" height="6" rx="3" fill="#efe4d2"/>`).join('')}
+<path d="M70 120C70 90 100 84 150 84S240 92 238 140V208H70Z" fill="#a3adbc"/>
+<path d="M62 118Q150 74 244 118V214H62Z" fill="#e8742a"/><path d="M62 190H244V214H62Z" fill="#b8231f"/>
+<path d="M62 190Q80 202 98 190T134 190T170 190T206 190T244 190" fill="#f1c85a"/>
+<g stroke="#f1c85a" stroke-width="4" fill="none"><path d="M62 118Q150 74 244 118"/><circle cx="153" cy="150" r="30" fill="#b8231f"/><circle cx="153" cy="150" r="16" fill="#f1c85a"/><circle cx="153" cy="150" r="6" fill="#1f8f7a" stroke="none"/></g>
+<g fill="#1f8f7a">${[...Array(8)].map((_,i)=>`<circle cx="${82+i*20}" cy="114" r="4"/>`).join('')}</g>
+<rect x="88" y="52" width="130" height="44" fill="#fdf0d4" stroke="#f1c85a" stroke-width="3"/>
+${[0,1,2,3,4].map(i=>`<rect x="${92+i*26}" y="52" width="3" height="44" fill="#f1c85a"/>`).join('')}
+<path d="M80 54Q153 14 226 54Z" fill="#c2185b" stroke="#f1c85a" stroke-width="3"/><path d="M153 20v-10" stroke="#f1c85a" stroke-width="3"/><circle cx="153" cy="8" r="4" fill="#f1c85a"/>
+<g>${man(120,96,.34,{h:70})}${woman(184,96,.34,{h:70,dup:'#e0405a'})}</g>
+<path d="M44 90C20 90 14 116 22 144q6 32-10 64q-4 12 8 14q12-4 12-18q2-34-2-56 4-22 18-18Z" fill="#a3adbc"/>
+<path d="M12 150q16 4 28 0M14 178q14 4 26 0" stroke="#8b95a6" stroke-width="3" fill="none"/>
+<path d="M30 92C34 70 70 66 84 90C94 120 86 150 70 156C54 150 44 120 30 92Z" fill="#a3adbc"/>
+<path d="M58 78C72 88 78 112 66 134C60 108 56 94 58 78Z" fill="#c98aa0"/>
+<path d="M30 92Q56 62 90 80L82 120Q60 82 30 112Z" fill="#c2185b" stroke="#f1c85a" stroke-width="3"/><circle cx="44" cy="96" r="6" fill="#1f8f7a"/>
+<circle cx="52" cy="110" r="3" fill="#1d1418"/>
+<path d="M22 150q-16 18-20 34" stroke="#fdf0d4" stroke-width="6" stroke-linecap="round" fill="none"/>
+<path d="M18 144h22" stroke="#f1c85a" stroke-width="4"/>`;
+ return `<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`}
 </script><script>const MODE='wedding';
 const $=s=>document.querySelector(s);
 const maps=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
@@ -306,31 +432,32 @@ const orn='<svg class="orn" viewBox="0 0 120 14"><g fill="none" stroke="currentC
 const S=(d,html,cls='s')=>`<div class="${cls}" style="--d:${d}s">${html}</div>`;
 const art=(svg)=>`<svg class="art" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice">${svg}</svg>`;
 const ik='<div class="pj" style="font-size:16px;color:#9a6a2a;margin-bottom:4px">ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥</div>';
-function fn(title,day,time,place,o){return {dur:7.5,bg:'#d9ecf9',html:`${art(artSky(o))}<div class="txt sl" style="--top:22%">${S(.5,`<div class="sm" style="font-size:13px">${day}</div>`)}${S(1.1,`<div class="nm tc" style="font-size:${title.length>18?44:60}px;margin:12px 0 4px">${title}</div>`)}${S(2.1,orn)}${S(2.6,`<div class="pr" style="font-size:22px">${time}</div>`)}${S(3.2,`<div class="pr" style="margin-top:8px;font-size:18px;line-height:1.45">${place}</div>`)}</div>`}}
+function fn(title,day,time,place,kind){return {dur:7.5,bg:'#e2ab7e',html:`${art(artRoyalPage(kind))}<div class="txt pg rm" style="--top:21.5%">${S(.5,`<div class="sm" style="font-size:13px">${day}</div>`)}${S(1.1,`<div class="nm" style="font-size:${title.length>18?42:56}px;margin:12px 0 4px">${title}</div>`)}${S(2.1,orn)}${S(2.6,`<div class="pr" style="font-size:22px">${time}</div>`)}${S(3.2,`<div class="pr" style="margin-top:8px;font-size:18px;line-height:1.45">${place}</div>`)}</div>`}}
 function mapCard(v,q,key){const l=V[key];return `<div class="mapcard"><svg viewBox="0 0 300 150"><rect width="300" height="150" fill="#e6eee2"/><ellipse cx="225" cy="104" rx="46" ry="22" fill="#cfe3ea"/><g fill="#f5f1e8"><rect x="12" y="10" width="70" height="36" rx="5"/><rect x="94" y="10" width="60" height="36" rx="5"/><rect x="12" y="62" width="70" height="30" rx="5"/><rect x="168" y="10" width="118" height="40" rx="5"/><rect x="12" y="108" width="110" height="34" rx="5"/></g><g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"><path d="M0 54H300M88 0V150M160 0V150M0 100H300"/></g><path class="route" pathLength="1" d="M26 138V100H160V54H256V30" fill="none" stroke="#7a1d38" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="138" r="5.5" fill="#fff" stroke="#7a1d38" stroke-width="3"/><g class="pinm"><path d="M256 34c-8-11-12-15-12-21a12 12 0 0 1 24 0c0 6-4 10-12 21Z" fill="#7a1d38"/><circle cx="256" cy="13" r="4.5" fill="#fff"/></g></svg><div class="lb"><h3>${l.n}</h3><p>${l.ad}</p><p class="sm" style="font-size:11.5px;color:#a8782a;margin-top:6px">${l.t}</p></div></div>`}
 const venueBlock=(key,d,len,withLen)=>`<div class="stack ${withLen?'io':'s'}" style="--d:${d}s;--len:${len}s"><div class="sm" style="margin-bottom:12px">How to reach</div>${mapCard(null,null,key)}<div class="row"><a class="btn fill" target="_blank" rel="noopener" href="${maps(V[key].ad)}">Get directions</a></div></div>`;
 
 
 const SC=[];
-SC.push({dur:9,bg:'#d9ecf9',html:`${art(artSky({monog:true,mr:62,my:240,fg:'ele'}))}<div class="txt sl" style="--top:38.5%">${S(.4,'<div class="pj" style="font-size:19px;color:#b05a2a">ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥</div>')}${S(1.1,'<div class="sm" style="margin-top:12px;font-size:13px">Wedding Invitation</div>')}${S(1.8,'<div class="nm tc" style="font-size:52px;line-height:1.1;margin-top:4px">Deeksha &amp; Sajal</div>')}${S(2.8,'<div class="sm" style="margin-top:4px;font-size:14px">#SajDe</div>')}${S(3.6,'<div class="pj" style="font-size:17px;margin-top:12px">ਜੀ ਆਇਆਂ ਨੂੰ</div>')}</div>`});
-SC.push({dur:19,bg:'#d9ecf9',html:`${art(artSky({fg:'pea',tint:'#dcefe6'}))}<div class="txt sl" style="--top:22%">
- <div class="stack io" style="--d:.2s;--len:3.6s"><div class="pj" style="font-size:17px;color:#b05a2a">ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥</div><div class="it" style="font-size:25px;margin-top:14px;line-height:1.35">With joy and blessings,<br>we invite you all to celebrate<br>the wedding of</div><div class="nm tc" style="font-size:52px;margin-top:12px">Deeksha &amp; Sajal</div></div>
- <div class="stack io" style="--d:4.0s;--len:6.2s"><div class="gl" style="margin-top:2px">Granddaughter of</div><div class="gp">Late Smt. Sudesh Sahni &amp; Late Sh. Manmohan Lal Sahni</div><div class="nm tc" style="font-size:62px;margin:4px 0">Deeksha</div><div class="sm" style="font-size:11px;margin-top:2px">Daughter of</div><div class="pr" style="margin-top:4px">Mrs. Jyoti Sahni &amp; Mr. Sanjay Sahni</div></div>
- <div class="stack s" style="--d:10.4s"><div class="nm" style="color:#9a6a2a;font-size:40px;line-height:1">with</div><div class="gl" style="margin-top:6px">Grandson of</div><div class="gp">Late Smt. Krishna Devi &amp; Late Sh. Mitter Sain Khurana</div><div class="nm tc" style="font-size:62px;margin:4px 0">Sajal</div><div class="sm" style="font-size:11px;margin-top:2px">Son of</div><div class="pr" style="margin-top:4px">Mrs. Sangeeta Khurana &amp; Mr. Ajay Khurana</div></div>
- <div class="stack s" style="--d:14s;top:300px"><div class="sm" style="font-size:12px;line-height:1.7">Sahni and Bajaj families await<br>your gracious presence</div></div></div>`});
-SC.push({dur:8.5,bg:'#d9ecf9',html:`${art(artSky({fg:'pea',tint:'#fbeed2'}))}<div class="txt sl" style="--top:21%">${S(.3,'<div class="sm" style="font-size:13px">Save the date</div>')}${S(.8,'<div class="sm" style="margin-top:12px;font-size:14px">Sunday</div>')}${S(1.2,'<div class="nm tc" style="font-size:132px;line-height:1.05;margin:0">31</div>')}${S(1.9,'<div class="nm" style="font-size:44px">January 2027</div>')}${S(2.5,orn)}${S(3,'<div class="pr" style="font-size:20px">Wedding at 7:00 pm onwards</div>')}${S(3.6,'<div class="pr" style="margin-top:4px">Sham Bagh, Sector 25, Panipat</div>')}${S(4.4,'<div class="cd" id="cd" style="margin-top:16px"></div>')}</div>`});
+const BG='#e2ab7e';
+SC.push({dur:9,bg:BG,html:`${art(artRoyalCover())}<div class="txt rm" style="--top:19.5%;left:16%;right:16%">${S(.4,'<div class="pj" style="font-size:18px;color:#8a4a2a">ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥</div>')}${S(1.1,'<div class="sm" style="margin-top:10px;font-size:13px">Wedding Invitation</div>')}${S(1.8,'<div class="nm" style="font-size:50px;line-height:1.1;margin-top:6px">Deeksha &amp; Sajal</div>')}${S(2.8,'<div class="sm" style="margin-top:4px;font-size:14px">#SajDe</div>')}${S(3.6,'<div class="pj" style="font-size:16px;margin-top:10px">ਜੀ ਆਇਆਂ ਨੂੰ</div>')}</div>`});
+SC.push({dur:19,bg:BG,html:`${art(artRoyalPage('fam',{fg:'date'}))}<div class="txt pg rm" style="--top:19%">
+ <div class="stack io" style="--d:.2s;--len:3.6s"><div class="pj" style="font-size:16px;color:#8a4a2a">ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥</div><div class="it" style="font-size:23px;margin-top:14px;line-height:1.35">With joy and blessings,<br>we invite you all to celebrate<br>the wedding of</div><div class="nm" style="font-size:50px;margin-top:12px">Deeksha &amp; Sajal</div></div>
+ <div class="stack io" style="--d:4.0s;--len:6.2s"><div class="gl" style="margin-top:2px">Granddaughter of</div><div class="gp">Late Smt. Sudesh Sahni &amp; Late Sh. Manmohan Lal Sahni</div><div class="nm" style="font-size:58px;margin:4px 0">Deeksha</div><div class="sm" style="font-size:11px;margin-top:2px">Daughter of</div><div class="pr" style="margin-top:4px">Mrs. Jyoti Sahni &amp; Mr. Sanjay Sahni</div></div>
+ <div class="stack s" style="--d:10.4s"><div class="nm" style="color:#2d6e6a;font-size:38px;line-height:1">with</div><div class="gl" style="margin-top:6px">Grandson of</div><div class="gp">Late Smt. Krishna Devi &amp; Late Sh. Mitter Sain Khurana</div><div class="nm" style="font-size:58px;margin:4px 0">Sajal</div><div class="sm" style="font-size:11px;margin-top:2px">Son of</div><div class="pr" style="margin-top:4px">Mrs. Sangeeta Khurana &amp; Mr. Ajay Khurana</div></div>
+ <div class="stack s" style="--d:14s;top:292px"><div class="sm" style="font-size:12px;line-height:1.7">Sahni and Bajaj families await<br>your gracious presence</div></div></div>`});
+SC.push({dur:8.5,bg:BG,html:`${art(artRoyalPage('date',{fg:'sangeet'}))}<div class="txt pg rm" style="--top:19%">${S(.3,'<div class="sm" style="font-size:13px">Save the date</div>')}${S(.8,'<div class="sm" style="margin-top:12px;font-size:14px">Sunday</div>')}${S(1.2,'<div class="nm" style="font-size:120px;line-height:1.05;margin:0">31</div>')}${S(1.9,'<div class="nm" style="font-size:42px">January 2027</div>')}${S(2.5,orn)}${S(3,'<div class="pr" style="font-size:20px">Wedding at 7:00 pm onwards</div>')}${S(3.6,'<div class="pr" style="margin-top:4px">Sham Bagh, Sector 25, Panipat</div>')}${S(4.4,'<div class="cd" id="cd" style="margin-top:16px"></div>')}</div>`});
 if(MODE==='full'){
- SC.push(fn('Mehendi Ceremony','Saturday, 30 January','12:00 pm onwards','Crystal Hall<br>Geeta Sarovar Portico, Panipat',{fg:'mari',tint:'#d6efd9'}));
- SC.push(fn('Sangeet &amp; Ring Ceremony','Saturday, 30 January','7:30 pm onwards','Imperial Hall<br>Geeta Sarovar Portico, Panipat',{fg:'mus',tint:'#e3dcf5'}));
- SC.push(fn('Haldi Ceremony','Sunday, 31 January','10:30 am onwards','Geeta Sarovar Portico, Panipat',{fg:'mari',tint:'#fbeb9c'}));
+ SC.push(fn('Mehendi Ceremony','Saturday, 30 January','12:00 pm onwards','Crystal Hall<br>Geeta Sarovar Portico, Panipat','mehendi'));
+ SC.push(fn('Sangeet &amp; Ring Ceremony','Saturday, 30 January','7:30 pm onwards','Imperial Hall<br>Geeta Sarovar Portico, Panipat','sangeet'));
+ SC.push(fn('Haldi Ceremony','Sunday, 31 January','10:30 am onwards','Geeta Sarovar Portico, Panipat','haldi'));
 }
-SC.push({dur:MODE==='full'?8:9,bg:'#d9ecf9',html:`${art(artSky())}<div class="txt sl" style="--top:21%">${S(.5,'<div class="sm" style="font-size:13px">Sunday, 31 January 2027</div>')}${S(1.1,'<div class="nm tc" style="font-size:56px;margin:12px 0 4px">The Wedding Ceremony</div>')}${S(2.1,orn)}${S(2.6,'<div class="pr" style="font-size:22px">7:00 pm onwards</div>')}</div><div class="txt sl" style="--top:52%">${S(3.4,'<div class="sm">Venue</div>')}${S(3.9,'<div class="nm tc" style="font-size:46px;line-height:1.1">Sham Bagh</div>')}${S(4.4,'<div class="pr" style="font-size:17px">Sector 25, Panipat</div>')}</div>`});
+SC.push({dur:MODE==='full'?8:9,bg:BG,html:`${art(artRoyalPage('wed'))}<div class="txt pg rm" style="--top:19.5%">${S(.5,'<div class="sm" style="font-size:13px">Sunday, 31 January 2027</div>')}${S(1.1,'<div class="nm" style="font-size:52px;margin:12px 0 4px">The Wedding Ceremony</div>')}${S(2.1,orn)}${S(2.6,'<div class="pr" style="font-size:22px">7:00 pm onwards</div>')}</div><div class="txt pg rm" style="--top:47%">${S(3.4,'<div class="sm">Venue</div>')}${S(3.9,'<div class="nm" style="font-size:44px;line-height:1.1">Sham Bagh</div>')}${S(4.4,'<div class="pr" style="font-size:17px">Sector 25, Panipat</div>')}</div>`});
 if(MODE==='full'){
- SC.push({dur:11,bg:'#d9ecf9',html:`${art(artSky({fg:'pea',lant:[70,44,44],bead:90}))}<div class="txt sl" style="--top:19.5%;left:7%;right:7%"><div style="position:relative;height:430px">${venueBlock('a',.3,5,true)}${venueBlock('b',5.5,5.5,false)}</div></div>`});
+ SC.push({dur:11,bg:BG,html:`${art(artRoyalPage('venue'))}<div class="txt pg rm" style="--top:17%"><div style="position:relative;height:430px">${venueBlock('a',.3,5,true)}${venueBlock('b',5.5,5.5,false)}</div></div>`});
 }else{
- SC.push({dur:8,bg:'#d9ecf9',html:`${art(artSky({fg:'pea',lant:[70,44,44],bead:90}))}<div class="txt sl" style="--top:19%">${venueBlock('b',.3,0,false)}</div>`});
+ SC.push({dur:8,bg:BG,html:`${art(artRoyalPage('venue'))}<div class="txt pg rm" style="--top:18%">${venueBlock('b',.3,0,false)}</div>`});
 }
-SC.push({dur:9999,bg:'#d9ecf9',html:`${art(artSky({monog:true}))}<div class="txt sl" style="--top:33%">${S(.3,'<div class="nm" style="font-size:38px;line-height:1.1">We can’t wait to celebrate with you</div>')}${S(1.3,'<div style="height:6px"></div>')}${S(1.8,'<div class="it" style="font-size:20px">With love &amp; blessings</div>')}${S(3.2,'<div class="nm tc" style="font-size:38px;margin-top:4px">Deeksha &amp; Sajal</div>')}${S(3.8,'<div class="pr" style="font-size:18px">31 January 2027 · #SajDe</div>')}${S(4.5,`<div class="row"><a class="btn fill" target="_blank" rel="noopener" href="${gcal('Deeksha & Sajal Wedding','2027-01-31T19:00','Sham Bagh, Sector 25, Panipat')}">Add to calendar</a><button class="btn" id="rep" style="color:#3f5b5b">Replay</button></div>`)}${S(5.3,'<div class="sm" style="margin-top:14px;font-size:13px">Sahni and Bajaj families</div>')}</div>`});
+SC.push({dur:9999,bg:BG,html:`${art(artRoyalPage('fam'))}<div class="txt pg rm" style="--top:19%">${S(.3,'<div class="pj" style="font-size:16px;color:#8a4a2a">ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥</div>')}${S(.8,'<div class="nm" style="font-size:42px;line-height:1.1;margin-top:10px">We can’t wait to celebrate with you</div>')}${S(1.8,orn)}${S(2.3,'<div class="it" style="font-size:21px">With love &amp; blessings</div>')}${S(3.2,'<div class="nm" style="font-size:44px;margin-top:8px">Deeksha &amp; Sajal</div>')}${S(3.8,'<div class="pr" style="font-size:18px">31 January 2027 · #SajDe</div>')}${S(4.5,`<div class="row"><a class="btn fill" target="_blank" rel="noopener" href="${gcal('Deeksha & Sajal Wedding','2027-01-31T19:00','Sham Bagh, Sector 25, Panipat')}">Add to calendar</a><button class="btn" id="rep">Replay</button></div>`)}${S(5.3,'<div class="sm" style="margin-top:14px;font-size:13px">Sahni and Bajaj families</div>')}</div>`});
 
 // ---- build DOM ----
 document.body.insertAdjacentHTML('afterbegin',DEFS);
