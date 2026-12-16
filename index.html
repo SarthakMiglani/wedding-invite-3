@@ -38,8 +38,8 @@ html,body{margin:0;height:100%;background:#072f35;overflow:hidden;font:600 14px/
 .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 #bars{position:absolute;top:10px;left:12px;right:12px;display:flex;gap:4px;z-index:30;pointer-events:none}
 #bars i{flex:1;height:3px;background:#3a1a2a55;border-radius:2px;overflow:hidden;box-shadow:0 0 4px #0003}#bars b{display:block;height:100%;width:0;background:#d8b25a}
-#ctl{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:30;background:#072f35aa;border-radius:30px;padding:5px 8px;backdrop-filter:blur(4px)}
-#ctl button{width:34px;height:34px;border:0;border-radius:50%;background:none;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}#ctl svg{width:18px;height:18px}
+#ctl{position:absolute;top:24px;right:10px;display:flex;gap:2px;z-index:30;background:#072f35aa;border-radius:30px;padding:5px 8px;backdrop-filter:blur(4px)}
+#ctl button{width:30px;height:30px;border:0;border-radius:50%;background:none;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}#ctl svg{width:16px;height:16px}
 #ctl [hidden]{display:none}
 .paused *{animation-play-state:paused!important}
 .pt{position:absolute;top:-20px;width:11px;height:13px;border-radius:80% 0 80% 0;background:linear-gradient(135deg,#ffc2d1,#e0457b);animation:fall linear forwards;pointer-events:none;z-index:20}
@@ -195,6 +195,54 @@ function artClose(){_s=9;let s=`<rect width="390" height="844" fill="url(#gTeal)
  return s}
 
 /* ===== Rajasthani additions: sky-blue palace style ===== */
+function eleInner(){
+const leg=(x,t,w,b,fill,n)=>`<path d="M${x} ${t}H${x+w}C${x+w+2} ${t+30} ${x+w-2} ${b-30} ${x+w-1} ${b-10}Q${x+w} ${b} ${x+w-5} ${b}H${x+5}Q${x} ${b} ${x+1} ${b-10}C${x+2} ${b-30} ${x-2} ${t+30} ${x} ${t}Z" fill="${fill}"/><g fill="#efe4c8" stroke="#b9a98a" stroke-width=".6"><ellipse cx="${x+w*.22}" cy="${b-3.2}" rx="3.6" ry="3"/><ellipse cx="${x+w*.5}" cy="${b-2.6}" rx="3.8" ry="3.2"/><ellipse cx="${x+w*.78}" cy="${b-3.2}" rx="3.6" ry="3"/></g><g><rect x="${x-1}" y="${b-34}" width="${w+2}" height="7" rx="3" fill="#d9a93e" stroke="#9a6f1c" stroke-width=".8"/>${[0,1,2,3,4].map(i=>`<circle cx="${x+4+i*(w-6)/4}" cy="${b-24}" r="2.4" fill="#f4d673" stroke="#9a6f1c" stroke-width=".5"/>`).join('')}</g>`;
+return `
+
+<ellipse cx="160" cy="252" rx="118" ry="7" fill="#1a2a2a" opacity=".18"/>
+<g>${leg(170,150,32,248,'url(#eFar)')}${leg(104,150,32,248,'url(#eFar)')}</g>
+<path d="M280 104C298 124 300 160 290 190" stroke="#6d6c7b" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M286 178C288 190 292 196 290 206 284 200 282 190 286 178Z" fill="#3e3d4a"/>
+<path d="M88 118C84 66 136 40 200 44C256 48 288 78 286 128C284 168 262 188 230 190L130 190C104 182 90 156 88 118Z" fill="url(#eBody)"/>
+<path d="M88 118C84 66 136 40 200 44C256 48 288 78 286 128C284 168 262 188 230 190L130 190C104 182 90 156 88 118Z" fill="url(#eBelly)"/>
+<g fill="none" stroke="#5a5968" stroke-width="1.3" opacity=".35" stroke-linecap="round"><path d="M250 70C270 90 276 120 272 150"/><path d="M236 60C256 80 262 112 258 140"/><path d="M120 150C150 162 190 166 230 160"/><path d="M146 52C170 46 200 46 226 52"/></g>
+<g>${leg(202,150,36,248,'url(#eNear)')}${leg(132,150,36,248,'url(#eNear)')}</g>
+<g fill="none" stroke="#5a5968" stroke-width="1.2" opacity=".45" stroke-linecap="round"><path d="M206 196C214 200 226 200 234 196"/><path d="M136 196C144 200 156 200 164 196"/><path d="M208 168C216 166 228 166 236 168"/><path d="M138 168C146 166 158 166 166 168"/></g>
+<path d="M108 74C140 54 214 52 258 80L262 156Q262 172 246 174L246 152H214V178H190V152H156V178H130V152H112C104 140 102 100 108 74Z" fill="url(#eCloth)"/>
+<path d="M108 74C140 54 214 52 258 80L262 156Q262 172 246 174" fill="none" stroke="#f1c85a" stroke-width="3.2"/>
+<path d="M114 86C146 68 212 68 252 92" fill="none" stroke="#1f7a8c" stroke-width="3"/><path d="M114 94C146 76 212 76 252 100" fill="none" stroke="#f7e3a0" stroke-width="1.4" stroke-dasharray="2 4"/>
+<g>${[...Array(12)].map((_,i)=>`<path d="M${112+i*12.4} 164q6 14 12 0Z" fill="#f1c85a" stroke="#a97b20" stroke-width=".6"/><circle cx="${118+i*12.4}" cy="181" r="2.2" fill="#f4d673" stroke="#a97b20" stroke-width=".5"/>`).join('')}</g>
+<path d="M112 160H262" stroke="#f1c85a" stroke-width="3"/>
+<g transform="translate(184 122)"><circle r="33" fill="#b3123e" stroke="#f1c85a" stroke-width="3.4"/><circle r="26" fill="#ee5a9a"/><g fill="#ffb74d">${[...Array(12)].map((_,i)=>`<ellipse cx="0" cy="-17" rx="4.6" ry="8.6" transform="rotate(${i*30})"/>`).join('')}</g><g fill="#fff3c9">${[...Array(12)].map((_,i)=>`<circle cx="0" cy="-26" r="1.7" transform="rotate(${i*30+15})"/>`).join('')}</g><circle r="10" fill="#6a1b9a" stroke="#f1c85a" stroke-width="2"/><circle r="4" fill="#ffd54f"/></g>
+<g fill="#1f7a8c" stroke="#f1c85a" stroke-width="1.6"><circle cx="134" cy="124" r="10"/><circle cx="236" cy="124" r="10"/></g><g fill="#f7e3a0">${[[134,124],[236,124]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.4"/>`).join('')}</g>
+<path d="M104 130C110 150 118 156 130 160" fill="none" stroke="#f1c85a" stroke-width="3"/>
+<g>
+<path d="M124 56C118 70 118 100 126 128C142 140 150 130 150 110C150 84 144 66 124 56Z" fill="url(#eEar)" stroke="#5f5e6e" stroke-width="1.4"/>
+<path d="M126 70C124 88 126 108 132 122C142 126 144 114 142 100C140 86 136 76 126 70Z" fill="url(#eEarIn)"/><g stroke="#8c5a5a" stroke-width=".8" fill="none" opacity=".6"><path d="M128 78C134 90 136 104 136 116M131 74C138 86 140 98 140 110"/></g>
+</g>
+<path d="M92 92C88 56 48 44 28 74C14 96 20 126 36 140C50 152 76 158 90 144C100 134 98 108 92 92Z" fill="url(#eBody)"/>
+<path d="M44 50C56 40 76 44 86 60" fill="none" stroke="#c9c8d3" stroke-width="3" opacity=".5" stroke-linecap="round"/>
+<path d="M36 140C16 160 12 208 28 244C32 252 50 250 48 240C42 214 48 184 68 156Z" fill="url(#eNear)"/>
+<g fill="none" stroke="#5a5968" stroke-width="1.2" opacity=".5">${[...Array(9)].map((_,i)=>`<path d="M${32-i*.2} ${164+i*9}q10 ${3} 20 ${-2}"/>`).join('')}</g>
+<path d="M44 150C26 170 24 210 36 238" fill="none" stroke="#f08a2c" stroke-width="3.4" stroke-dasharray="1.5 7" stroke-linecap="round"/><path d="M52 154C36 176 34 206 42 232" fill="none" stroke="#f7e3a0" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+<path d="M30 76C34 40 84 36 94 70L82 100C74 84 50 84 42 100Z" fill="#c2123a"/><path d="M30 76C34 40 84 36 94 70" fill="none" stroke="#f1c85a" stroke-width="3.2"/>
+<path d="M42 100L62 138L82 100" fill="#d9481f" stroke="#f1c85a" stroke-width="2.2"/><path d="M62 96V130" stroke="#f1c85a" stroke-width="1.6"/>
+<g fill="#f7e3a0" stroke="#a97b20" stroke-width=".6">${[[40,70],[52,56],[66,52],[80,58],[88,70]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.2"/>`).join('')}</g>
+<circle cx="62" cy="112" r="7" fill="#1f7a8c" stroke="#f1c85a" stroke-width="2"/><circle cx="62" cy="112" r="2.6" fill="#f7e3a0"/>
+<g fill="#f1c85a">${[...Array(6)].map((_,i)=>`<circle cx="${48+i*6}" cy="${126+Math.sin(i)*2+ (i>2?(5-i)*2:i*2)}" r="2"/>`).join('')}</g>
+<path d="M34 120C30 124 28 130 32 134" stroke="#5a5968" stroke-width="1.4" fill="none"/>
+<ellipse cx="46" cy="116" rx="4.8" ry="3.4" fill="#1d1c26"/><circle cx="44.6" cy="114.8" r="1.2" fill="#fff"/><path d="M40 112C44 108 50 108 54 112" stroke="#4a4958" stroke-width="1.6" fill="none"/>
+<path d="M58 146C42 156 24 166 14 150C12 146 14 142 18 140C22 152 40 148 54 136Z" fill="url(#eTusk)" stroke="#b9a98a" stroke-width=".8"/><rect x="20" y="146" width="8" height="4" rx="2" fill="#d9a93e" transform="rotate(-30 24 148)"/>
+<g>
+<rect x="128" y="50" width="120" height="9" rx="2" fill="#f1c85a" stroke="#9a6f1c" stroke-width="1"/>${[...Array(16)].map((_,i)=>`<circle cx="${132+i*7.4}" cy="54.5" r="1.8" fill="#c2123a"/>`).join('')}
+<rect x="134" y="4" width="5" height="47" fill="#f1c85a"/><rect x="236" y="4" width="5" height="47" fill="#f1c85a"/><rect x="184" y="6" width="5" height="45" fill="#f1c85a"/>
+<rect x="139" y="8" width="97" height="42" fill="#fff0d0" opacity=".28"/>
+<path d="M139 6Q161 18 184 6 207 18 236 6" fill="none" stroke="#f1c85a" stroke-width="2.4"/>
+<g><circle cx="158" cy="30" r="8" fill="#d9a077"/><path d="M149 28C150 17 168 17 167 28C163 24 153 24 149 28Z" fill="#c2123a" stroke="#f1c85a" stroke-width="1.2"/><path d="M149 22L158 12 167 22Z" fill="#f1c85a"/><rect x="150" y="37" width="16" height="13" rx="4" fill="#f9f1da"/><path d="M150 40H166" stroke="#c2123a" stroke-width="1.6"/></g>
+<g><circle cx="212" cy="30" r="8" fill="#d9a077"/><path d="M203 28C203 17 221 17 221 28Z" fill="#c2123a"/><path d="M203 26Q212 12 221 26" fill="#f1c85a"/><rect x="203" y="37" width="18" height="13" rx="4" fill="#b3123e"/><circle cx="212" cy="40" r="2" fill="#f1c85a"/><path d="M204 31Q212 38 220 31" fill="none" stroke="#f1c85a" stroke-width="1.6"/></g>
+<path d="M126 6C138 -32 240 -32 252 6Z" fill="#d9231e" stroke="#f1c85a" stroke-width="2.4"/><path d="M189 -26V6M160 -18L150 6M222 -18L232 6" stroke="#f1c85a" stroke-width="1.6"/><circle cx="189" cy="-30" r="4.4" fill="#f1c85a"/><rect x="187" y="-38" width="4" height="8" fill="#f1c85a"/>
+<g fill="#f1c85a">${[...Array(10)].map((_,i)=>`<path d="M${130+i*12.2} 6q3 9 6 0Z"/>`).join('')}</g>
+</g>`}
+
 const EXTRA=`
 <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9dcf4"/><stop offset=".55" stop-color="#d9ecf9"/><stop offset="1" stop-color="#eef6f6"/></linearGradient>
 <radialGradient id="gLant" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#fffbe8"/><stop offset=".7" stop-color="#f6dfa8"/><stop offset="1" stop-color="#d9a950"/></radialGradient>
@@ -202,30 +250,16 @@ const EXTRA=`
 <symbol id="lantern" viewBox="0 0 30 74"><line x1="15" y1="0" x2="15" y2="11" stroke="#9a7a2a" stroke-width="1.4"/><circle cx="15" cy="11" r="2.4" fill="#c8923a"/><path d="M9 12h12l4 8H5Z" fill="#c8923a"/><path d="M6 20h18l1 34c0 5-5 8-10 8s-10-3-10-8Z" fill="url(#gLant)" stroke="#c8923a" stroke-width="1.2"/><g stroke="#c8923a" stroke-width="1" fill="none"><path d="M11 20V59M15 20V62M19 20V59"/></g><path d="M8 58h14l-3 7H11Z" fill="#c8923a"/><path d="M15 65v8M12 65l-2 7M18 65l2 7" stroke="#d9a950" stroke-width="1.6" stroke-linecap="round"/></symbol>
 <symbol id="banana" viewBox="0 0 70 210"><path d="M35 0C70 44 72 130 35 210 -2 130 0 44 35 0Z" fill="url(#gBan)"/><path d="M35 6V204" stroke="#2a6a34" stroke-width="2"/><g stroke="#2a6a34" stroke-width="1" opacity=".55">${[...Array(10)].map((_,i)=>`<path d="M35 ${24+i*18}L${8+((i%2)*2)} ${38+i*17}M35 ${24+i*18}L${62-((i%2)*2)} ${38+i*17}"/>`).join('')}</g></symbol>
 <symbol id="sitarW" viewBox="0 0 110 112"><path d="M6 112C6 84 28 68 52 68s46 16 46 44Z" fill="#2e8b64"/><path d="M6 100h92" stroke="#e8c260" stroke-width="3"/><path d="M38 44h28l6 28H32Z" fill="#d32f2f"/><path d="M30 34C30 8 76 8 76 34L82 74 64 54H42L24 74Z" fill="#f57c00"/><path d="M30 34C30 8 76 8 76 34" fill="none" stroke="#e8c260" stroke-width="2"/><circle cx="53" cy="32" r="11" fill="#d9a077"/><circle cx="53" cy="24" r="1.8" fill="#c0392b"/><path d="M40 64L104 10" stroke="#5a3a1a" stroke-width="3.4" stroke-linecap="round"/><circle cx="44" cy="66" r="12" fill="#b5651d"/><circle cx="44" cy="66" r="4" fill="#5a3a1a"/><path d="M52 62C60 62 66 54 70 50" stroke="#d9a077" stroke-width="5" stroke-linecap="round" fill="none"/></symbol>
-<symbol id="eleR" viewBox="0 0 270 235">
- <ellipse cx="140" cy="226" rx="106" ry="7" fill="#1a2a2a" opacity=".16"/>
- <g fill="#8c8c98"><rect x="176" y="156" width="30" height="66" rx="13"/><rect x="104" y="156" width="30" height="66" rx="13"/></g>
- <ellipse cx="156" cy="116" rx="84" ry="58" fill="#9c9ca8"/>
- <g fill="#a8a8b4"><rect x="204" y="156" width="30" height="66" rx="13"/><rect x="76" y="156" width="30" height="66" rx="13"/></g>
- <g fill="#e8c260" stroke="#b98a2e" stroke-width="1"><rect x="76" y="204" width="30" height="8" rx="3"/><rect x="104" y="204" width="30" height="8" rx="3"/><rect x="176" y="204" width="30" height="8" rx="3"/><rect x="204" y="204" width="30" height="8" rx="3"/></g>
- <path d="M236 104C250 122 252 150 244 176" stroke="#8c8c98" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="244" cy="180" r="5" fill="#5a3a2a"/>
- <path d="M100 70C140 50 214 52 240 82L244 148Q244 164 230 168L230 150H204V170H178V150H148V170H122V150H104C96 140 96 100 100 70Z" fill="#ee7a2c"/>
- <path d="M100 70C140 50 214 52 240 82L244 148Q244 164 230 168L230 150H204V170H178V150H148V170H122V150H104C96 140 96 100 100 70Z" fill="none" stroke="#e8c260" stroke-width="3"/>
- <path d="M108 84C146 66 208 68 232 92" fill="none" stroke="#1e6fd0" stroke-width="3.4"/>
- <g>${[...Array(14)].map((_,i)=>`<circle cx="${112+i*9.4}" cy="${i<7?158:158}" r="2.6" fill="#e8c260" opacity="0"/>`).join('')}</g>
- <g transform="translate(170 118)"><circle r="31" fill="#c2185b" stroke="#e8c260" stroke-width="3"/><circle r="24" fill="#ef5da2"/><g fill="#ffb74d">${[...Array(10)].map((_,i)=>`<ellipse cx="0" cy="-15" rx="4.6" ry="8" transform="rotate(${i*36})"/>`).join('')}</g><circle r="9" fill="#6a1b9a"/><circle r="4" fill="#ffd54f"/></g>
- <g fill="#e8c260">${[...Array(11)].map((_,i)=>`<path d="M${108+i*12.4} 150l4 10 4-10Z"/>`).join('')}</g>
- <ellipse cx="94" cy="108" rx="22" ry="38" fill="#868693"/><ellipse cx="94" cy="108" rx="14" ry="30" fill="#c58a8a" opacity=".55"/>
- <ellipse cx="68" cy="100" rx="42" ry="48" fill="#9c9ca8"/>
- <path d="M52 134C34 152 32 188 46 212" stroke="#9c9ca8" stroke-width="26" fill="none" stroke-linecap="round"/>
- <path d="M52 134C34 152 32 188 46 212" stroke="#aaaab6" stroke-width="8" fill="none" stroke-linecap="round" opacity=".6"/>
- <g stroke="#e8c260" stroke-width="3" fill="none"><path d="M36 158l20 -3M34 172l20 -3M36 186l18 -3"/></g>
- <path d="M54 128C34 134 22 150 22 166 32 156 44 146 60 140Z" fill="#f7efdc"/>
- <path d="M34 78C42 46 92 44 102 78L88 96C80 82 56 82 46 96Z" fill="#c62828"/><path d="M34 78C42 46 92 44 102 78" fill="none" stroke="#e8c260" stroke-width="3"/>
- <path d="M46 96L68 128L88 96" fill="#d84315" stroke="#e8c260" stroke-width="2"/><circle cx="67" cy="110" r="6" fill="#1e88e5" stroke="#e8c260" stroke-width="2"/><circle cx="67" cy="66" r="6" fill="#ffd54f" stroke="#b98a2e"/>
- <circle cx="54" cy="94" r="3.4" fill="#222"/><circle cx="53" cy="93" r="1" fill="#fff"/>
- <g><rect x="130" y="50" width="104" height="9" rx="2" fill="#e8c260" stroke="#b98a2e"/><rect x="136" y="26" width="5" height="25" fill="#e8c260"/><rect x="222" y="26" width="5" height="25" fill="#e8c260"/><rect x="171" y="30" width="22" height="20" fill="#26a69a"/><circle cx="160" cy="34" r="8" fill="#d9a077"/><rect x="152" y="38" width="16" height="12" rx="3" fill="#e53935"/><path d="M151 30C152 22 168 22 169 30Z" fill="#f9a825"/><circle cx="204" cy="34" r="8" fill="#d9a077"/><rect x="196" y="38" width="16" height="12" rx="3" fill="#1e88e5"/><path d="M195 28C196 20 212 20 213 28Z" fill="#c2185b"/><path d="M128 30C140 -4 226 -4 236 30Z" fill="#e53935" stroke="#e8c260" stroke-width="2.4"/><path d="M182 -6V30M154 4L150 30M212 4L216 30" stroke="#e8c260" stroke-width="1.6"/><circle cx="182" cy="-8" r="4" fill="#e8c260"/><g fill="#e8c260">${[...Array(8)].map((_,i)=>`<circle cx="${134+i*14}" cy="33" r="2.2"/>`).join('')}</g></g>
-</symbol>`;
+
+<linearGradient id="eBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3b2bd"/><stop offset=".45" stop-color="#9291a0"/><stop offset="1" stop-color="#6d6c7b"/></linearGradient>
+<linearGradient id="eFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a7987"/><stop offset="1" stop-color="#555462"/></linearGradient>
+<linearGradient id="eNear" x1="0" x2="1"><stop offset="0" stop-color="#8d8c9b"/><stop offset=".35" stop-color="#a9a8b4"/><stop offset="1" stop-color="#777686"/></linearGradient>
+<linearGradient id="eCloth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f59a35"/><stop offset=".55" stop-color="#e8662a"/><stop offset="1" stop-color="#c8431e"/></linearGradient>
+<linearGradient id="eEar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a8999"/><stop offset="1" stop-color="#6b6a7a"/></linearGradient>
+<radialGradient id="eEarIn" cx=".4" cy=".5" r=".7"><stop offset="0" stop-color="#d79a9a"/><stop offset="1" stop-color="#a47474"/></radialGradient>
+<linearGradient id="eTusk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#d8ccb0"/></linearGradient>
+<linearGradient id="eBelly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2a38" stop-opacity="0"/><stop offset="1" stop-color="#2b2a38" stop-opacity=".45"/></linearGradient>
+<symbol id="eleR" viewBox="0 -42 300 304">${eleInner()}</symbol>`;
 DEFS=DEFS.replace('</defs></svg>',EXTRA+'</defs></svg>');
 
 function lanternsTop(xs){return xs.map(([x,h,d])=>`<g><line x1="${x}" y1="0" x2="${x}" y2="${h}" stroke="#9a7a2a" stroke-width="1.2"/><use class="swing" style="animation-delay:-${d}s" href="#lantern" x="${x-15}" y="${h-2}" width="30" height="74"/></g>`).join('')}
@@ -239,7 +273,7 @@ function monogram(cx,cy,r){let s=`<g>`;s+=`<circle cx="${cx}" cy="${cy}" r="${r}
  s+=`<text x="${cx-r*.5}" y="${cy-r*.18}" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-weight="600" font-size="${r*.78}" fill="#c4672f">D</text><text x="${cx+r*.42}" y="${cy+r*.52}" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-weight="600" font-size="${r*.78}" fill="#c4672f">S</text><text x="${cx}" y="${cy+r*.22}" text-anchor="middle" font-family="'Pinyon Script',cursive" font-size="${r*.8}" fill="#b05a2a">&amp;</text></g>`;return s}
 function bananaCluster(x,y,s,flip){const f=flip?-1:1;let o='';for(const [dx,dy,rot,sc] of [[0,0,-8,1],[14,10,16,.85],[-12,18,-28,.75],[24,30,34,.6]])o+=`<use href="#banana" x="${f1(x+dx*f)}" y="${f1(y+dy-210*s)}" width="${f1(70*s*sc)}" height="${f1(210*s*sc)}" transform="rotate(${rot*f} ${f1(x+dx*f+35*s*sc)} ${f1(y+dy)})"/>`;return `<g class="sway">${o}</g>`}
 function groundFlowers(y){let s=`<rect x="0" y="${y}" width="390" height="${844-y}" fill="#d8e8c8"/><ellipse cx="195" cy="${y}" rx="260" ry="22" fill="#d8e8c8"/>`;for(let i=0;i<24;i++){const x=rr(0,390),h=rr(14,34),c=['#e0588f','#f2a33a','#f7e08a','#c2185b','#ff7a59'][i%5];s+=`<path d="M${f1(x)} ${y+28}V${f1(y+28-h)}" stroke="#4a8a4a" stroke-width="2"/><circle cx="${f1(x)}" cy="${f1(y+28-h)}" r="${f1(rr(4,7))}" fill="${c}"/><circle cx="${f1(x)}" cy="${f1(y+28-h)}" r="2" fill="#fff4c0"/>`}return s}
-function artSky(opts={}){_s=33;const {monog=false,eleY=612,eleW=250}=opts;
+function artSky(opts={}){_s=33;const {monog=false,eleY=596,eleW=218}=opts;
  let s=`<rect width="390" height="844" fill="url(#gSky)"/><g fill="#fff" opacity=".6"><ellipse cx="80" cy="330" rx="120" ry="50"/><ellipse cx="330" cy="420" rx="110" ry="46"/><ellipse cx="200" cy="560" rx="170" ry="50"/></g>`;
  s+=`<rect x="0" y="0" width="7" height="844" fill="#c8703a"/><rect x="383" y="0" width="7" height="844" fill="#c8703a"/>`;
  s+=archCorners();
@@ -247,12 +281,12 @@ function artSky(opts={}){_s=33;const {monog=false,eleY=612,eleW=250}=opts;
  s+=beadString(104,116,.8)+beadString(286,116,2.1);
  if(monog)s+=monogram(195,218,46);
  s+=bananaCluster(16,775,.9,false)+bananaCluster(374,775,.9,true);
- s+=`<g opacity=".95">${palm(40,775,215,1,['#2f7d3a','#3f9447'],'#7b5638')}${palm(350,775,230,-1,['#2f7d3a','#3f9447'],'#7b5638')}</g>`;
+ s+=`<g opacity=".95">${palm(34,775,170,1,['#2f7d3a','#3f9447'],'#7b5638')}${palm(356,775,180,-1,['#2f7d3a','#3f9447'],'#7b5638')}</g>`;
  s+=groundFlowers(780);
  s+=chhatri(56,800,96,190)+chhatri(334,800,96,190);
  s+=peacock(10,640,86);
  s+=`<use href="#sitarW" x="-8" y="742" width="80" height="82"/>`;
- s+=`<g class="walkin"><g class="bob"><use href="#eleR" x="${195-eleW/2}" y="${eleY}" width="${eleW}" height="${f1(eleW*235/270)}"/></g></g>`;
+ s+=`<g class="walkin"><g class="bob"><use href="#eleR" x="${195-eleW/2}" y="${eleY}" width="${eleW}" height="${f1(eleW*304/300)}"/></g></g>`;
  s+=bougClump(22,300,3,18,.8,.0);
  return s}
 </script><script>const MODE='wedding';
